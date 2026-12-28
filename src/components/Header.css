@@ -1,0 +1,356 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.header--scrolled {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  box-shadow: 0 8px 40px rgba(11, 29, 58, 0.1);
+  border-bottom: 1px solid rgba(201, 154, 66, 0.25);
+  padding: 10px 0;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.header__logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.header__logo-img--white { display: none; }
+
+.header--scrolled .header__logo-img { height: 34px; }
+
+/* inner pages open on a navy .page-hero band: swap in the white logo and
+   light nav links while the header still floats transparent over it */
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__logo-img--color { display: none; }
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__logo-img--white { display: block; }
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__link { color: var(--white); }
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__link:hover { background: rgba(255, 255, 255, 0.12); color: var(--gold-light); }
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__phone { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+.header:not(.header--scrolled):has(~ main .page-hero:first-child) .header__burger span { background: var(--white); }
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header__link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.header__link:hover {
+  background: var(--off-white);
+  color: var(--gold);
+}
+
+.header__link svg {
+  transition: transform 0.3s ease;
+}
+
+.header__dropdown {
+  position: relative;
+}
+
+/* invisible bridge across the gap between the nav link and the mega menu,
+   so the pointer stays on a hovered element while travelling down to it */
+.header__mega::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  height: 28px;
+}
+
+.header__dropdown.active .header__link svg {
+  transform: rotate(180deg);
+}
+
+.header__mega {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 30px 70px rgba(11, 42, 82, 0.18);
+  padding: 24px;
+  min-width: 380px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid rgba(210, 160, 70, 0.3);
+}
+
+.header__dropdown.active .header__mega {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.header__mega-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.header__mega-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.header__mega-item:hover {
+  background: var(--off-white);
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+.header__mega-flag {
+  font-size: 1.3rem;
+}
+
+.header__mega-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.header__mega-footer a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gold);
+  transition: color 0.3s ease;
+}
+
+.header__mega-footer a:hover {
+  color: var(--gold-dark);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--off-white);
+  color: var(--navy);
+  transition: all 0.3s ease;
+}
+
+.header__phone:hover {
+  background: var(--gold);
+  color: var(--white);
+  transform: scale(1.08);
+}
+
+.btn--sm {
+  padding: 10px 22px;
+  font-size: 0.85rem;
+}
+
+.header__cta {
+  white-space: nowrap;
+}
+
+.header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  background: none;
+  padding: 4px 0;
+  z-index: 10;
+}
+
+.header__burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: all 0.4s ease;
+}
+
+.header__burger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.header__burger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.header__burger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* "More" dropdown: collapses Home / About / Blog / Contact at widths that
+   have no hamburger but can't fit every link in one straight row. */
+.header__others-dropdown { display: none; }
+
+.header__simple-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 30px 70px rgba(11, 42, 82, 0.18);
+  padding: 10px;
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid rgba(210, 160, 70, 0.3);
+}
+
+.header__others-dropdown.active .header__simple-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.header__simple-item {
+  display: block;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.header__simple-item:hover {
+  background: var(--off-white);
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* Straight line on large desktop: every link shown, no "More" dropdown. */
+@media (min-width: 1400px) {
+  .header__link--other { display: inline-flex; }
+  .header__others-dropdown { display: none; }
+}
+
+/* Medium desktop, no hamburger yet: keep the four services inline and
+   collapse Home / About / Blog / Contact into "More". */
+@media (min-width: 1025px) and (max-width: 1399px) {
+  .header__link--other { display: none; }
+  .header__others-dropdown { display: flex; }
+}
+
+@media (max-width: 1024px) {
+  .header__burger {
+    display: flex;
+  }
+
+  /* Mobile menu lists every link flat; no nested "More" dropdown. */
+  .header__link--other { display: flex; }
+  .header__others-dropdown { display: none; }
+
+  .header__cta {
+    display: none;
+  }
+
+  .header__nav {
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 32px 32px;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .header__nav--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header__link {
+    font-size: 1.2rem;
+    padding: 14px 0;
+  }
+
+  .header__mega::before { display: none; }
+
+  .header__mega {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding: 0 0 0 20px;
+    min-width: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    display: none;
+  }
+
+  .header__dropdown.active .header__mega {
+    display: block;
+    transform: none;
+  }
+
+  .header__mega-grid {
+    grid-template-columns: 1fr;
+  }
+}
